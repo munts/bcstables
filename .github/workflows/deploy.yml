@@ -1,0 +1,73 @@
+name: Deploy to Production
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy-production:
+    name: Deploy to Production
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://beavercreekstables.com
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Composer dependencies
+        run: composer install --optimize-autoloader
+
+      - name: Build assets
+        run: npm run build:production
+
+      - name: Install production Composer dependencies
+        run: composer install --no-dev --optimize-autoloader
+
+      - name: Prepare deployment directory
+        run: |
+          mkdir -p deploy
+          rsync -a \
+            --exclude='node_modules' \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='assets/scripts' \
+            --exclude='assets/styles' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='composer.json' \
+            --exclude='composer.lock' \
+            --exclude='*.md' \
+            --exclude='.gitignore' \
+            --exclude='.editorconfig' \
+            --exclude='tests' \
+            --exclude='.vscode' \
+            --exclude='deploy' \
+            ./ deploy/
+
+      - name: Install lftp
+        run: sudo DEBIAN_FRONTEND=noninteractive apt-get install -y lftp
+
+      - name: Deploy to Production via SFTP (incremental)
+        env:
+          SFTP_USER: ${{ secrets.FLYWHEEL_PROD_SFTP_USER }}
+          SFTP_PASS: ${{ secrets.FLYWHEEL_PROD_SFTP_PASSWORD }}
+          SFTP_HOST: ${{ secrets.FLYWHEEL_PROD_SFTP_HOST }}
+          REMOTE_PATH: ${{ secrets.FLYWHEEL_PROD_REMOTE_PATH }}
+        run: |
+          lftp -u "$SFTP_USER,$SFTP_PASS" "sftp://$SFTP_HOST" -e "set sftp:auto-confirm yes; set net:max-retries 3; mirror --reverse --only-newer --no-perms --parallel=4 ./deploy/ $REMOTE_PATH; bye"
