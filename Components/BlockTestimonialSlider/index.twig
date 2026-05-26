@@ -1,0 +1,40 @@
+<flynt-component name="BlockTestimonialSlider" load:on="visible" class="componentSpacing">
+  <script type="application/json">{{ jsonData|json_encode }}</script>
+
+  <div class="container">
+    {% if heading %}
+      <h2 class="heading">{{ heading }}</h2>
+    {% endif %}
+
+    {% if testimonials %}
+      <div data-ref="slider" class="slider swiper-container">
+        <div class="swiper-wrapper">
+          {% for item in testimonials %}
+            <div class="swiper-slide slide">
+              <blockquote class="testimonial">
+                {% if item.image %}
+                  <div class="testimonial-image-wrap">
+                    <img
+                      class="testimonial-image"
+                      src="{{ item.image.src|resizeDynamic(160, 160, 'center') }}"
+                      width="160"
+                      height="160"
+                      alt="{{ item.image.alt|default(item.customerName)|e }}">
+                  </div>
+                {% endif %}
+                <p class="testimonial-text">&ldquo;{{ item.testimonial|e }}&rdquo;</p>
+                <cite class="testimonial-name">{{ item.customerName|e }}</cite>
+              </blockquote>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="slider-nav">
+          <button type="button" data-ref="prev" class="slider-button slider-button--prev" aria-label="Previous testimonial"></button>
+          <div data-ref="pagination" class="slider-pagination"></div>
+          <button type="button" data-ref="next" class="slider-button slider-button--next" aria-label="Next testimonial"></button>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</flynt-component>

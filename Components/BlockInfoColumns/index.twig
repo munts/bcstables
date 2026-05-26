@@ -1,0 +1,124 @@
+<flynt-component name="BlockInfoColumns" load:on="visible" class="{{ halfSpacing ? 'componentSpacingHalf' : 'componentSpacing' }}">
+
+  <div class="container">
+    <div class="grid">
+
+      {# Column 1 — Info & CTA #}
+      <div class="col">
+        {% if info.heading %}
+          <h2 class="col-heading">{{ info.heading }}</h2>
+        {% endif %}
+        {% if info.body %}
+          <p class="info-body">{{ info.body|e }}</p>
+        {% endif %}
+        {% if info.link %}
+          <a
+            class="cta-link"
+            href="{{ info.link.url|e('esc_url') }}"
+            {{ info.link.target ? 'target="' ~ info.link.target ~ '" rel="noopener noreferrer"' }}>
+            {{ info.link.title }}
+          </a>
+        {% endif %}
+      </div>
+
+      {# Column 2 — Photo Gallery #}
+      <div class="col">
+        {% if gallery.heading %}
+          <h2 class="col-heading">{{ gallery.heading }}</h2>
+        {% endif %}
+        {% if gallery.images %}
+          <button type="button" class="gallery-trigger js-open-gallery" aria-haspopup="dialog" aria-label="Open photo gallery">
+            <img
+              class="gallery-thumb"
+              src="{{ gallery.images[0].src|resizeDynamic(600, 0) }}"
+              width="{{ gallery.images[0].width }}"
+              height="{{ gallery.images[0].height }}"
+              loading="lazy"
+              alt="{{ gallery.images[0].alt|e }}">
+          </button>
+          <button type="button" class="cta-link js-open-gallery" aria-haspopup="dialog">
+            {{ gallery.linkLabel|default('See All Photos') }}
+          </button>
+
+          {# Lightbox dialog #}
+          <dialog class="lightbox" data-ref="lightbox" aria-label="{{ gallery.heading|e }} Gallery">
+            <button type="button" class="lightbox-close" data-ref="lightboxClose" aria-label="Close gallery">&times;</button>
+            <div class="lightbox-slider swiper-container" data-ref="lightboxSlider">
+              <div class="swiper-wrapper">
+                {% for image in gallery.images %}
+                  <div class="swiper-slide lightbox-slide">
+                    <figure class="lightbox-figure">
+                      <img
+                        class="lightbox-image"
+                        src="{{ image.src }}"
+                        alt="{{ image.alt|e }}"
+                        loading="lazy">
+                      {% if image.caption %}
+                        <figcaption class="lightbox-caption">{{ image.caption|e }}</figcaption>
+                      {% endif %}
+                    </figure>
+                  </div>
+                {% endfor %}
+              </div>
+              <button type="button" class="lightbox-nav lightbox-nav--prev" data-ref="lightboxPrev" aria-label="Previous image"></button>
+              <button type="button" class="lightbox-nav lightbox-nav--next" data-ref="lightboxNext" aria-label="Next image"></button>
+            </div>
+          </dialog>
+        {% endif %}
+      </div>
+
+      {# Column 3 — Schedule #}
+      <div class="col">
+        {% if schedule.heading %}
+          <h2 class="col-heading">{{ schedule.heading }}</h2>
+        {% endif %}
+        {% if schedule.items %}
+          <ul class="schedule-list">
+            {% for item in schedule.items %}
+              <li class="schedule-item">
+                <span class="schedule-label">{{ item.label|e }}</span>
+                <span class="schedule-time">{{ item.time|e }}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if schedule.link %}
+          <a
+            class="cta-link"
+            href="{{ schedule.link.url|e('esc_url') }}"
+            {{ schedule.link.target ? 'target="' ~ schedule.link.target ~ '" rel="noopener noreferrer"' }}>
+            {{ schedule.link.title }}
+          </a>
+        {% endif %}
+      </div>
+
+      {# Column 4 — Contact #}
+      <div class="col">
+        {% if contact.heading %}
+          <h2 class="col-heading">{{ contact.heading }}</h2>
+        {% endif %}
+        {% if contact.phone %}
+          <a class="contact-phone" href="tel:{{ contact.phone|replace({'(': '', ')': '', ' ': '', '-': '', '.': ''}) }}">
+            Phone: {{ contact.phone|e }}
+          </a>
+        {% endif %}
+        {% if contact.description %}
+          <p class="contact-description">{{ contact.description|e }}</p>
+        {% endif %}
+        {% if contact.link %}
+          <a
+            class="cta-link"
+            href="{{ contact.link.url|e('esc_url') }}"
+            {{ contact.link.target ? 'target="' ~ contact.link.target ~ '" rel="noopener noreferrer"' }}>
+            {{ contact.link.title }}
+          </a>
+        {% endif %}
+        {% if contact.credits %}
+          <p class="contact-credits">{{ contact.credits|e }}</p>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+</flynt-component>

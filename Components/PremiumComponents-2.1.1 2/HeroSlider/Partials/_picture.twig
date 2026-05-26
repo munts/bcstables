@@ -1,0 +1,48 @@
+<picture class="picture">
+  {% if images.imageMobile %}
+    <source
+      srcset="
+        {{ images.imageDesktop.src|resizeDynamic(2560, 0) }} 2560w,
+        {{ images.imageDesktop.src|resizeDynamic(1920, 0) }} 1920w,
+        {{ images.imageDesktop.src|resizeDynamic(1600, 0) }} 1600w,
+        {{ images.imageDesktop.src|resizeDynamic(1440, 0) }} 1440w,
+        {{ images.imageDesktop.src|resizeDynamic(1366, 0) }} 1366w,
+        {{ images.imageDesktop.src|resizeDynamic(1024, 0) }} 1024w"
+      media="(min-width: 768px)"
+      width="1024"
+      height="750"
+      loading="{{ loopIndex == 1 ? 'eager' : 'lazy' }}"
+      sizes="100vw">
+    <img
+      class="picture-image"
+      src="{{ images.imageMobile.src|resizeDynamic(768, 0) }}"
+      srcset="
+        {{ images.imageMobile.src|resizeDynamic(768, 0) }} 768w,
+        {{ images.imageMobile.src|resizeDynamic(640, 0) }} 640w"
+      sizes="100vw"
+      width="768"
+      height="469"
+      loading="{{ loopIndex == 1 ? 'eager' : 'lazy' }}"
+      fetchpriority="{{ loopIndex == 1 ? 'high' : 'auto' }}"
+      alt="{{ images.imageDesktop.alt|e }}">
+    {% else %}
+      <img
+        class="picture-image"
+        src="{{ images.imageDesktop.src|resizeDynamic(768, 0) }}"
+        srcset="
+          {{ images.imageDesktop.src|resizeDynamic(2560, 0) }} 2560w,
+          {{ images.imageDesktop.src|resizeDynamic(1920, 0) }} 1920w,
+          {{ images.imageDesktop.src|resizeDynamic(1600, 0) }} 1600w,
+          {{ images.imageDesktop.src|resizeDynamic(1440, 0) }} 1440w,
+          {{ images.imageDesktop.src|resizeDynamic(1366, 0) }} 1366w,
+          {{ images.imageDesktop.src|resizeDynamic(1024, 0) }} 1024w,
+          {{ images.imageDesktop.src|resizeDynamic(768, 0) }} 768w,
+          {{ images.imageDesktop.src|resizeDynamic(640, 0) }} 640w"
+        sizes="100vw"
+        width="768"
+        height="469"
+        loading="{{ loopIndex == 1 ? 'eager' : 'lazy' }}"
+        fetchpriority="{{ loopIndex == 1 ? 'high' : 'auto' }}"
+        alt="{{ images.imageDesktop.alt|e }}">
+  {% endif %}
+</picture>

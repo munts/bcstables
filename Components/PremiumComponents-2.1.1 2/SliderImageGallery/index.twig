@@ -1,0 +1,61 @@
+<flynt-component name="SliderImageGallery" load:on="visible" class="componentSpacing" {{ options.theme ? 'data-theme="' ~ options.theme ~ '"' }}>
+  <script type="application/json">{{ jsonData|json_encode }}</script>
+  <div class="container" data-size="full" data-flow="layout">
+    {% if preContentHtml %}
+      <div data-size="medium" data-align="center" data-text-align="center">
+        {{ preContentHtml|e('wp_kses_post') }}
+      </div>
+    {% endif %}
+    <div class="sliders">
+      <div data-ref="sliderMain" data-slider="main" class="swiper-container sliderMain boxPadding">
+        <div class="swiper-wrapper">
+          {% for image in images %}
+            <div class="swiper-slide sliderMain-slide">
+              <figure class="figure">
+                <img class="figure-image lazyload"
+                  src="{{ image.src|resizeDynamic(1200, 0) }}"
+                  width="{{ image.width }}"
+                  height="{{ image.height }}"
+                  srcset="{{ placeholderImage(image.width, image.height, 'rgba(125, 125, 125, 0.1)') }}"
+                  data-srcset="
+                    {{ image.src|resizeDynamic(1600, 0) }} 1600w,
+                    {{ image.src|resizeDynamic(1200, 0) }} 1200w,
+                    {{ image.src|resizeDynamic(900, 0) }} 900w,
+                    {{ image.src|resizeDynamic(600, 0) }} 600w,
+                    {{ image.src|resizeDynamic(400, 0) }} 400w,
+                    {{ image.src|resizeDynamic(300, 0) }} 300w,
+                    {{ image.src|resizeDynamic(200, 0) }} 200w"
+                  data-sizes="auto"
+                  alt="{{ image.alt|e }}">
+                {% if image.caption %}
+                  <figcaption class="figure-caption">{{ image.caption|e }}</figcaption>
+                {% endif %}
+              </figure>
+            </div>
+          {% endfor %}
+        </div>
+        <button type="button" data-ref="prev" class="sliderMain-button sliderMain-button--prev" aria-label="{{ sliderOptions.a11y.prevSlideMessage|e }}"></button>
+        <button type="button" data-ref="next" class="sliderMain-button sliderMain-button--next" aria-label="{{ sliderOptions.a11y.nextSlideMessage|e }}"></button>
+      </div>
+      <div data-ref="sliderThumb" data-slider="thumb" class="swiper-container sliderThumb">
+        <div class="swiper-wrapper">
+          {% for image in images %}
+            <div class="swiper-slide sliderThumb-slide" style="width: {{ (image.aspect * 65)|round }}px">
+              <figure class="figure">
+                <img class="figure-image lazyload"
+                  src="{{ image.src|resizeDynamic(0, 65) }}"
+                  width="{{ (65 * image.aspect)|round }}"
+                  height="65"
+                  srcset="{{ placeholderImage((65 * image.aspect)|round, 65, 'rgba(125, 125, 125, 0.1)') }}"
+                  data-srcset="
+                    {{ image.src|resizeDynamic(0, 65) }} {{ (image.aspect * 65)|round }}w,
+                    {{ image.src|resizeDynamic(0, 130) }} {{ (image.aspect * 130)|round }}w"
+                  alt="{{ image.alt|e }}">
+              </figure>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</flynt-component>
