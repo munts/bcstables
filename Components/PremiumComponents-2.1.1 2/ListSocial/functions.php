@@ -62,7 +62,6 @@ function getACFLayout(): array
                             'facebook' => 'Facebook',
                             'instagram' => 'Instagram',
                             'tripadvisor' => 'TripAdvisor',
-                            'yelp' => 'Yelp',
                             'twitter' => 'Twitter',
                             'youtube' => 'Youtube',
                             'mail' => 'E-Mail',

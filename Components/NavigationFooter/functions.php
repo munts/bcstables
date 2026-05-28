@@ -74,7 +74,6 @@ Options::addTranslatable('NavigationFooter', [
                     'facebook' => 'Facebook',
                     'instagram' => 'Instagram',
                     'tripadvisor' => 'TripAdvisor',
-                    'yelp' => 'Yelp',
                     'twitter' => 'Twitter',
                     'youtube' => 'YouTube',
                     'mail' => 'E-Mail',
