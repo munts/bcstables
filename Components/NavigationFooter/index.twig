@@ -5,6 +5,17 @@
         {% include 'Partials/_menu.twig' with {'items': menu.get_items, 'level': '0', 'maxLevel': maxLevel} only %}
       </nav>
     {% endif %}
+    {% if socialLinks %}
+      <ul class="social">
+        {% for item in socialLinks|filter(item => item.icon) %}
+          <li class="social-item">
+            <a class="social-link" href="{{ item.url|e('esc_url') }}" target="_blank" rel="noopener noreferrer" aria-label="{{ item.platform.label }}">
+              {{- item.icon -}}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
     {% if contentHtml %}
       <div class="content">{{ contentHtml|e('wp_kses_post') }}</div>
     {% endif %}

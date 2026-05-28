@@ -6,8 +6,9 @@ flynt-component[name='NavigationFooter'] {
     text-align: center;
 
     @media (min-width: $breakpoint-tablet) {
+      align-items: center;
       display: flex;
-      flex-direction: row-reverse;
+      flex-wrap: wrap;
       justify-content: space-between;
       padding-block: 36px;
     }
@@ -19,6 +20,54 @@ flynt-component[name='NavigationFooter'] {
 
     @media (min-width: $breakpoint-tablet) {
       margin: 0;
+      order: 2;
+    }
+  }
+
+  .navigation {
+    @media (min-width: $breakpoint-tablet) {
+      order: 3;
+    }
+  }
+
+  .social {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    justify-content: center;
+    list-style: none;
+    margin-block: var(--flow-space) 0;
+    padding: 0;
+
+    @media (min-width: $breakpoint-tablet) {
+      flex: 0 0 100%;
+      margin-block: 0 1.5rem;
+      order: 1;
+    }
+  }
+
+  .social-link {
+    align-items: center;
+    block-size: 40px;
+    display: flex;
+    inline-size: 40px;
+    justify-content: center;
+    text-decoration: none;
+
+    svg {
+      block-size: 20px;
+      display: block;
+      inline-size: auto;
+      max-inline-size: 20px;
+
+      path {
+        fill: var(--color-text);
+      }
+    }
+
+    &:hover svg path {
+      fill: var(--color-accent);
     }
   }
 
